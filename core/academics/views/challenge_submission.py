@@ -1,4 +1,5 @@
 from rest_framework import viewsets
+from django_filters.rest_framework import DjangoFilterBackend
 from ..models import ChallengeSubmission, ChallengeEnrollment
 from ..serializers import ChallengeSubmissionSerializer
 from ..utils import *
@@ -12,7 +13,8 @@ class ChallengeSubmissionViewSet(viewsets.ModelViewSet):
         "student"
     )
     serializer_class = ChallengeSubmissionSerializer
-    
+    filter_backends = [DjangoFilterBackend]
+    filterset_fields = ["assignment", "student"]
 
     def perform_create(self, serializer):
 

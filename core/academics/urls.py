@@ -47,7 +47,7 @@ urlpatterns = [
         name="student-exercise-dashboard",
     ),
     path(
-        "challenge/analytics/",
+        "challenge/<uuid:challenge_id>/analytics/",
         ChallengeAnalyticsView.as_view(),
         name="challenge-analytics",
     ),
